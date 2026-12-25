@@ -28,7 +28,7 @@ A full-stack **3D Product Viewer Web Application** built with **MongoDB, Express
 ### 1. Backend
 ```bash
 cd backend
-cp .env.example .env   # Set MONGO_URI (optional: falls back to local JSON if MongoDB is unavailable)
+cp .env.example .env 
 npm install
 npm run dev
 ```
