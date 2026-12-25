@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "1118eb05-e447-407c-a178-171b19449650",
+    "name": "Viewer Snapshot",
+    "backgroundColor": "#0c4a6e",
+    "wireframeMode": false,
+    "modelUrl": "http://localhost:5000/uploads/bifold_door_free-1798217738524-574577.glb",
+    "materialPreset": "ceramic",
+    "materialColor": "",
+    "hdriEnvironment": "warehouse",
+    "hotspots": [],
+    "timestamp": "2026-12-25T16:57:01.789Z"
+  }
+]
