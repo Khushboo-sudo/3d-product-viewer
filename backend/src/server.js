@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
@@ -6,6 +9,10 @@ import { connectDB, getDbStatus } from './config/db.js';
 import { UPLOADS_DIR } from './middleware/upload.js';
 import modelRoutes from './routes/modelRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const FRONTEND_DIST_DIR = path.resolve(__dirname, '../../frontend/dist');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -42,6 +49,17 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/models', modelRoutes);
 app.use('/api/settings', settingsRoutes);
+
+// Serve built frontend in production (single-service deployment)
+if (fs.existsSync(FRONTEND_DIST_DIR)) {
+  app.use(express.static(FRONTEND_DIST_DIR));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
+      return next();
+    }
+    return res.sendFile(path.join(FRONTEND_DIST_DIR, 'index.html'));
+  });
+}
 
 // Centralized error handler
 app.use((err, _req, res, _next) => {

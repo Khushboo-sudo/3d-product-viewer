@@ -1,9 +1,8 @@
 services:
   - type: web
-    name: 3d-product-viewer-api
+    name: 3d-product-viewer
     env: node
-    rootDir: backend
-    buildCommand: npm install
+    buildCommand: npm run build
     startCommand: npm start
     envVars:
       - key: PORT
